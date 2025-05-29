@@ -1,0 +1,23 @@
+.footer-container{
+    background-color: rgb(50, 50, 51);
+    display: flex;
+    justify-content: space-around;
+   padding: 20px 40px;
+   gap: 20px;
+   overflow: hidden;
+   box-sizing: border-box;
+ 
+}
+.left-footer img{
+    width: 20px;
+}
+.left-footer h1{
+    color: rgb(236, 234, 234);
+    font-size: 20px;
+}
+.left-footer p{
+    color: rgb(126, 126, 126);
+}
+.last-word{
+    color:  rgb(126, 126, 126);
+}

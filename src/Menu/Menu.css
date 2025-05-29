@@ -1,0 +1,8 @@
+.menu-head{
+    background-color: rgb(41, 41, 41);
+    padding: 20px;
+}
+.menu-head h2{
+    text-align: center;
+    color: white;
+}

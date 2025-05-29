@@ -1,0 +1,55 @@
+
+.paynow-container{
+    display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 50px;
+   margin-top: 100px;
+}
+.left-form{
+    width: 100%;
+    max-width:max(30%,500px);
+}
+.left-form p{
+text-align: center;
+font-size: 25px;
+font-weight: bold;
+}
+.left-form input{
+    margin-bottom: 15px;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+  outline-color: tomato;
+ border: 1px solid rgb(39, 39, 39);
+ border-radius: 8px;
+ 
+}
+.left-form input:focus{
+    border-color: tomato;
+    box-shadow: 0 0 5px rgba(255, 99, 71, 0.5);
+}
+.multi-field{
+    display: flex; 
+    gap: 10px;
+}
+.order-now-button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+    transition: transform 0.3 ease-in-out;
+}
+.order-now-button button{
+    background-color: tomato;
+    padding: 10px  30px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+color: white;
+font-weight: bold;
+font-size: 15px;
+cursor: pointer;
+box-shadow: 5px 5px 5px rgb(0, 0, 0,0.1);
+transform: scale(1,1);
+}

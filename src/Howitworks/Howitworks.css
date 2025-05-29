@@ -1,0 +1,37 @@
+.how-text-container{
+display: grid;
+grid-template-columns: repeat(auto-fit,minmax(250px, 1fr));
+gap: 20px;
+}
+.how-title h2{
+    text-align: center;
+    margin-bottom: 100px;
+}
+.how-block{
+   display: grid; 
+}
+.location-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.location-container img{
+    width: 200px;
+}
+.platform-download-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+align-items: center;
+margin-top: 30px;
+}
+.head-platform h2{
+   color: tomato;
+}
+.head-platform p{
+    color: rgb(53, 53, 53);
+}
+.platform-download-container-store{
+    display: flex;
+    gap: 30px;
+}

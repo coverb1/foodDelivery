@@ -1,0 +1,62 @@
+.navbars{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0px;
+    background-color:white;
+    width: 100%;
+   
+}
+.logo-image  img{
+    width: 200px;
+    margin-left: 100px;
+}
+.navbars-right img{
+    width: 30px;
+    cursor: pointer;
+}
+.navbar-middle{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin-right: 100px;
+}
+.navbars-right{
+    display: flex;
+    align-items: center;
+    gap: 70px;
+    margin-right: 100px;
+}
+.navbar-middle li{
+   font-weight: 500;
+ cursor: pointer;
+
+}
+.navbar-middle li:hover{
+border-bottom: 1px solid black;
+}
+.logi-button button{
+    font-weight: 600;
+    background-color: transparent;
+    border-radius: 10px;
+    padding: 10px 30px;
+    border: 1px solid orange;
+    cursor: pointer;
+}
+.logi-button button:hover{
+    background-color: tomato;
+}
+.nav-link{
+    color: rgb(36, 36, 36);
+    text-decoration: none;
+}
+.cart-link{
+text-decoration: none;
+color: brown;
+
+}
+@media(max-width:1050px){
+    .logo-image  img{
+        width: 140px;
+    }
+}

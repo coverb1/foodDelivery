@@ -1,0 +1,11 @@
+.Changing {
+display: flex;
+justify-content: center;
+align-items: center;
+margin-top: 20px;
+}
+.Changing img{
+    border-radius: 20px;
+    height: 40%;
+    width: 50%;
+}
