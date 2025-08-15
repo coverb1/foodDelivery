@@ -1,17 +1,18 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import './Navbars.css'
 import { assets } from '../../assets/asset'
 import { Link } from 'react-scroll'
 import { useNavigate,useLocation } from 'react-router-dom'
 import { StoreContext } from '../../Context/StoreContext'
+import axios from 'axios'
+import { API_URL } from '../../FoodItem/FoodItem'
 
-const Navbars = ({ setshowlogin }) => {
-  const navigate = useNavigate()
-  const location = useLocation()
 
-  const { cartItem } = useContext(StoreContext)
-
-  const handleNavClick = (section)=>{
+const Navbars = ({ setshowlogin}) => {
+const navigate = useNavigate()
+const location = useLocation()
+const { cartItem,userData } = useContext(StoreContext)
+const handleNavClick = (section)=>{
     if(location.pathname !== '/'){
       navigate(`/?scrollTo=${section}`);
     }else{
@@ -21,7 +22,14 @@ const Navbars = ({ setshowlogin }) => {
       }
     }
   }
-
+const handlelogout = async (req,res)=>{
+  try {
+    localStorage.removeItem('token')
+    window.location.reload()
+  } catch (error) {
+    console.log("logout error",error.message)
+  }
+}
   return (
     <div className='navbars'>
       <div className='logo-image'>
@@ -35,11 +43,19 @@ const Navbars = ({ setshowlogin }) => {
       </ul>
       <div className='navbars-right'>
         <p onClick={()=> navigate("/cart")} className='cart-link'>
-          <span className='cartsItem-length'>{cartItem.length}</span>
-          <img src={assets.basketicon} alt="" /></p>
-        <div className='logi-button'>
-          <button onClick={() => setshowlogin(true)}>Login</button>
-        </div>
+          <span className='cartsItem-length'>{Array.isArray(cartItem)?cartItem.length:0}</span>
+          <img src={assets.basketicon} alt="" />
+          </p>
+          {userData?(
+ <div className='logi-button'>
+    <button onClick={handlelogout}>Logout</button>
+  </div>
+  ):(
+ <div className='logi-button'>
+    <button onClick={() => setshowlogin(true)}>Login</button>
+  </div>
+  )}
+ <p>{userData ? userData.name : "Guest"}!</p>
       </div>
     </div>
   )

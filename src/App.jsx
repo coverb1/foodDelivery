@@ -12,23 +12,30 @@ import Footer from './Footer/Footer'
 import Howitworks from './Howitworks/Howitworks'
 import Joinus from './Joinus/Joinus'
 
-
 const App = () => {
   const[showlogin,setshowlogin]=useState(false)
   const [sendtocart, setsendtocart] = useState(null)
-  const{cartItem,food_list}=useContext(StoreContext)
-  
+  // const{cartItem,food_list}=useContext(StoreContext)
+ const [islogin,setislogin]= useState(false)
+ const [username,setusername]=useState("")
   return (
     <>
-    {showlogin?<Loginpop setshowlogin={setshowlogin}/>:<></>}
-<Navbars setshowlogin={setshowlogin}/>
+   {showlogin &&(
+    <Loginpop
+    setshowlogin={setshowlogin}/>
+    
+   )}
+   <Navbars
+   setshowlogin={setshowlogin}/> 
+
     <Routes>
       <Route path="/" element={<Home setsendtocart={setsendtocart}/>}/>
      <Route path='menu' element={<Menu/>}/>
-     <Route path='cart' element={<Carts  sendtocart={sendtocart}/> }/>
+     <Route path='cart' element={<Carts  sendtocart={sendtocart}/> }/> 
      <Route path='pay' element={<Paynow/>}/>
     <Route path='how' element={<Howitworks/>}/>
     <Route path='join' element={<Joinus/>}/>
+    <Route path='truelogg' element={<trueLoggin/>}/>
     </Routes> 
     <Footer/>
     </>
