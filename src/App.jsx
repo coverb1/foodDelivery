@@ -11,10 +11,13 @@ import Paynow from './Paynow/Paynow'
 import Footer from './Footer/Footer'
 import Howitworks from './Howitworks/Howitworks'
 import Joinus from './Joinus/Joinus'
+import LoginAdmin from './loginAdmin/LoginAdmin'
+
 
 const App = () => {
   const[showlogin,setshowlogin]=useState(false)
   const [sendtocart, setsendtocart] = useState(null)
+  const [isadmin,setisadmin]=useState(false)
   // const{cartItem,food_list}=useContext(StoreContext)
  const [islogin,setislogin]= useState(false)
  const [username,setusername]=useState("")
@@ -23,10 +26,9 @@ const App = () => {
    {showlogin &&(
     <Loginpop
     setshowlogin={setshowlogin}/>
-    
    )}
-   <Navbars
-   setshowlogin={setshowlogin}/> 
+   {!isadmin&&< Navbars
+   setshowlogin={setshowlogin}/> }
 
     <Routes>
       <Route path="/" element={<Home setsendtocart={setsendtocart}/>}/>
@@ -34,10 +36,12 @@ const App = () => {
      <Route path='cart' element={<Carts  sendtocart={sendtocart}/> }/> 
      <Route path='pay' element={<Paynow/>}/>
     <Route path='how' element={<Howitworks/>}/>
-    <Route path='join' element={<Joinus/>}/>
-    <Route path='truelogg' element={<trueLoggin/>}/>
+    <Route path='join' element={<Joinus setshowlogin={setshowlogin}/>}/>
+    <Route path='loginadmin' element={<LoginAdmin setisadmin={setisadmin}/>}/>
+    {/* <Route path='truelogg' element={<trueLoggin/>}/> */}
+   
     </Routes> 
-    <Footer/>
+    {!isadmin&&<Footer/>}
     </>
   )
 }

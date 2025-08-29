@@ -6,13 +6,14 @@ export const StoreContext = createContext(null);
 const StoreContextProvider = (props) => {
   const [cartItem, setcartItem] = useState([]);
   const [userData, setuserData] = useState(null);
+  const [myadminData,setmyadmin]=useState(null)
 
   const addTocart = (FoodItem) => {
     setcartItem([...cartItem, FoodItem]);
   };
 
   const removefromcart = (id) => {
-    setcartItem((prev) => prev.filter((item) => item.id !== id));
+    setcartItem((prev) => prev.filter((item) => item._id !== id));
   };
 
   const getUserdata = async () => {
@@ -20,7 +21,6 @@ const StoreContextProvider = (props) => {
       const { data } = await axios.get(`${API_URL}/getuser`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`
-          
         }
       });
         setuserData(data.userData); //here you are getting data from box called userData from backend 
@@ -30,8 +30,22 @@ const StoreContextProvider = (props) => {
     }
   };
 
+const getAdmindata=async()=>{
+  try {
+    const {data}=await axios.get(`${API_URL}/getadmin`,{
+      headers:{
+        Authorization:`Bearer ${localStorage.getItem('token')}`
+      }
+    })
+    setmyadmin(data.adminData)
+    console.log("user gotten well")
+  } catch (error) {
+    console.log("failde to get admin",error)
+  }
+}
   useEffect(() => {
     getUserdata();
+    getAdmindata()
   }, []);
 
   const ContextValue = {
@@ -40,7 +54,9 @@ const StoreContextProvider = (props) => {
     setcartItem,
     removefromcart,
     userData,       // ✅ Now available to other components
-    getUserdata
+    getUserdata,
+    getAdmindata,
+    myadminData
   };
 
   return (

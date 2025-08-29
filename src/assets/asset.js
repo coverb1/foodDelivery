@@ -56,6 +56,7 @@ import cart from './cart.jpg'
 import imigongo2 from './imigongo2.png'
 import  applestore from './applestore.jpg'
 import gugo from './gugo.jpg'
+import amafu from './amafu.jpeg'
 
 export const assets = {
     email,
@@ -91,7 +92,8 @@ export const assets = {
     delivery,
     shipped,
     ordertrack,
-    cart
+    cart,
+    amafu
 
 }
 export const menu_list = [

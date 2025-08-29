@@ -49,7 +49,8 @@ const Loginpop = ({ setshowlogin, setislogedin, }) => {
       })
 
       setsubmit(true)
-      await getUserdata(); // Wait here too
+      await getUserdata(); // Wait here too getUserdata() after register to 
+      // immediately fetch the new user’s information and store it in context
       setcurrstate("Login")
       setemail("")
       setname("")
@@ -58,7 +59,6 @@ const Loginpop = ({ setshowlogin, setislogedin, }) => {
       console.log('failed to register')
     }
   }
-
   const [currstate, setcurrstate] = useState("Login")
   return (
     <div className='login-popup'>

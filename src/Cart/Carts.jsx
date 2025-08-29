@@ -6,9 +6,14 @@ import { X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { API_URL } from '../FoodItem/FoodItem'
+import { useRoutes } from 'react-router-dom'
+
 const Carts = ({id,name,price,description,image}) => {
   const { cartItem, removefromcart,setcartItem } = useContext(StoreContext)
-  //Give me the current cart (cartItem) and the remove function (removefromcart) from the shared box
+  // const router = useRoutes()
+  // //Give me the current cart (cartItem) and the remove function (removefromcart) from the shared box
+
+  // router.push('/home')
    useEffect(()=>{
     const getcartitem = async()=>{
       try {
@@ -55,8 +60,10 @@ const Carts = ({id,name,price,description,image}) => {
                   headers:{
                     Authorization: `Bearer ${localStorage.getItem('token')}`
                   }
-                })
+                }) 
+                
                 console.log("item deleted well",res.data.item)
+                setcartItem(prev => prev.filter(i => i._id !== item._id));
               } catch (error) {
                 console.log("error to delete",error)
               }

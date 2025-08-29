@@ -38,11 +38,11 @@ const FoodDisplay = ({ category, setsendtocart }) => {
                 <img
                   className='food-item-image'
                   src={`${API_URL}/uploads/${food.image}`}
-                  alt={food.food}
+                  alt={food.name}
                 />
               </div>
               <div className='food-item-info'>
-                <p>{food.food}</p>
+                <p>{food.name}</p>
                 <img src='immage.png' className='rating-image' alt="" />
                 <p className='food-item-description'>{food.description}</p>
                 <p className='food-item-price'>${food.price}</p>
@@ -51,7 +51,7 @@ const FoodDisplay = ({ category, setsendtocart }) => {
                     try {
                       const res = await axios.post(`${API_URL}/addtocart`, {
                         foodId: food._id,
-                        name: food.food,
+                        name: food.name,
                         price: food.price,
                         quantity: 1
                       }, {
@@ -59,6 +59,7 @@ const FoodDisplay = ({ category, setsendtocart }) => {
                         Authorization: `Bearer ${localStorage.getItem('token')}`
                        }
                       })
+                      
                       console.log("item added", res.data)
                     } catch (error) {
                       console.log("failed to fetch", error)
